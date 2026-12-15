@@ -226,7 +226,7 @@ emu = load_emulator(<span class="string">'GSMF'</span>)
 params = [<span class="number">3.0</span>, <span class="number">0.5</span>, <span class="number">0.8</span>, <span class="number">0.65</span>, <span class="number">0.1</span>]
 
 <span class="comment"># Make prediction</span>
-mean, quantiles = emu.predict(params)
+mean, std = emu.predict(params)
 
 <span class="comment"># Get the x-axis values</span>
 x_grid, x_label = get_x_grid(<span class="string">'GSMF'</span>)
@@ -234,12 +234,11 @@ x_grid, x_label = get_x_grid(<span class="string">'GSMF'</span>)
 <span class="comment"># Plot the result</span>
 <span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt
 plt.plot(x_grid, mean, label=<span class="string">'Prediction'</span>)
-plt.fill_between(x_grid, quantiles[:, <span class="number">0</span>], quantiles[:, <span class="number">1</span>], 
+plt.fill_between(x_grid, mean - <span class="number">1.645</span> * std, mean + <span class="number">1.645</span> * std, 
                  alpha=<span class="number">0.3</span>, label=<span class="string">'90% CI'</span>)
 plt.xscale(<span class="string">'log'</span>)
-plt.yscale(<span class="string">'log'</span>)
 plt.xlabel(x_label)
-plt.ylabel(<span class="string">'GSMF'</span>)
+plt.ylabel(<span class="string">'log10(GSMF)'</span>)
 plt.legend()
 plt.show()</code>
                 </div>
@@ -254,7 +253,7 @@ emu = load_emulator(<span class="string">'CGD_2p'</span>)
 <span class="comment"># Only need last 2 parameters: [v_kin, epsilon_kin]</span>
 params_2p = [<span class="number">0.65</span>, <span class="number">0.1</span>]
 
-mean, quantiles = emu.predict(params_2p)</code>
+mean, std = emu.predict(params_2p)</code>
                 </div>
 
                 <h3>List Available Statistics</h3>
@@ -285,14 +284,13 @@ stats = list_available_statistics()
                 </div>
 
                 <div class="api-function">
-                    <h3><code>SubgridEmulator.predict(params, num_samples=100)</code></h3>
+                    <h3><code>SubgridEmulator.predict(params)</code></h3>
                     <p>Make predictions for given parameters.</p>
                     <p><strong>Parameters:</strong></p>
                     <ul>
-                        <li><code>params</code> (array-like): Input parameters (5 or 2 values depending on model)</li>
-                        <li><code>num_samples</code> (int): Number of posterior samples for uncertainty quantification</li>
+                        <li><code>params</code> (array-like): Input parameters (5 or 2 values depending on model), or a 2D array of shape <code>(n_pred, n_params)</code></li>
                     </ul>
-                    <p><strong>Returns:</strong> (mean, quantiles) where quantiles are [5%, 95%] bounds</p>
+                    <p><strong>Returns:</strong> (mean, std) where std is the standard deviation of the prediction (e.g. <code>mean ± 1.645 * std</code> for a 90% interval). GSMF is returned in log10 units and BHMSM in linear units.</p>
                 </div>
 
                 <div class="api-function">

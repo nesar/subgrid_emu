@@ -64,7 +64,7 @@ emu = load_emulator('GSMF')
 params = [3.0, 0.5, 0.8, 0.65, 0.1]
 
 # Make prediction
-mean, quantiles = emu.predict(params)
+mean, std = emu.predict(params)
 
 # Get the x-axis values (stellar masses in this case)
 x_grid, x_label = get_x_grid('GSMF')
@@ -73,12 +73,11 @@ x_grid, x_label = get_x_grid('GSMF')
 import matplotlib.pyplot as plt
 plt.figure(figsize=(8, 6))
 plt.plot(x_grid, mean, label='Prediction')
-plt.fill_between(x_grid, quantiles[:, 0], quantiles[:, 1], 
+plt.fill_between(x_grid, mean - 1.645 * std, mean + 1.645 * std, 
                  alpha=0.3, label='90% CI')
 plt.xscale('log')
-plt.yscale('log')
 plt.xlabel(x_label)
-plt.ylabel('GSMF')
+plt.ylabel('log10(GSMF)')
 plt.legend()
 plt.show()
 ```
@@ -126,7 +125,7 @@ params_grid = np.random.uniform(
 
 # Make predictions for all parameter sets
 for i, params in enumerate(params_grid):
-    mean, quantiles = emu.predict(params)
+    mean, std = emu.predict(params)
     print(f"Prediction {i+1}: mean shape = {mean.shape}")
 ```
 
@@ -145,7 +144,7 @@ emu = load_emulator('CGD_2p')
 # Only need last 2 parameters: [v_kin, epsilon_kin] (in scaled units)
 params_2p = [0.65, 0.1]
 
-mean, quantiles = emu.predict(params_2p)
+mean, std = emu.predict(params_2p)
 ```
 
 The suite includes 3 summary statistics from larger simulations. 
@@ -168,16 +167,17 @@ Load an emulator for a specific summary statistic.
 **Returns:**
 - `SubgridEmulator`: Loaded emulator object
 
-#### `SubgridEmulator.predict(params, num_samples=100)`
+#### `SubgridEmulator.predict(params)`
 Make predictions for given parameters.
 
 **Parameters:**
-- `params` (array-like): Input parameters (5 or 2 values depending on model)
-- `num_samples` (int): Number of posterior samples for uncertainty quantification
+- `params` (array-like): Input parameters (5 or 2 values depending on model), or a 2D array of shape `(n_pred, n_params)`
 
 **Returns:**
 - `mean` (np.array): Mean prediction
-- `quantiles` (np.array): [5%, 95%] prediction quantiles
+- `std` (np.array): Standard deviation of the prediction (e.g. `mean ± 1.645 * std` for a 90% interval)
+
+GSMF is returned in log10 units and BHMSM in linear units.
 
 ### Utility Functions
 

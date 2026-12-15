@@ -20,10 +20,10 @@ Basic usage:
 >>> params = [3.0, 0.5, 0.8, 0.65, 0.1]
 >>> 
 >>> # Make prediction
->>> mean, quantiles = emu.predict(params)
+>>> mean, std = emu.predict(params)
 >>> 
 >>> # mean contains the predicted GSMF
->>> # quantiles contains [5%, 95%] uncertainty bounds
+>>> # std contains the standard deviation of the prediction
 
 Available summary statistics:
 - GSMF: Galaxy Stellar Mass Function
