@@ -237,8 +237,9 @@ plt.plot(x_grid, mean, label=<span class="string">'Prediction'</span>)
 plt.fill_between(x_grid, mean - <span class="number">1.645</span> * std, mean + <span class="number">1.645</span> * std, 
                  alpha=<span class="number">0.3</span>, label=<span class="string">'90% CI'</span>)
 plt.xscale(<span class="string">'log'</span>)
+plt.yscale(<span class="string">'log'</span>)
 plt.xlabel(x_label)
-plt.ylabel(<span class="string">'log10(GSMF)'</span>)
+plt.ylabel(<span class="string">'GSMF'</span>)
 plt.legend()
 plt.show()</code>
                 </div>
@@ -290,7 +291,7 @@ stats = list_available_statistics()
                     <ul>
                         <li><code>params</code> (array-like): Input parameters (5 or 2 values depending on model), or a 2D array of shape <code>(n_pred, n_params)</code></li>
                     </ul>
-                    <p><strong>Returns:</strong> (mean, std) where std is the standard deviation of the prediction (e.g. <code>mean ± 1.645 * std</code> for a 90% interval). GSMF is returned in log10 units and BHMSM in linear units.</p>
+                    <p><strong>Returns:</strong> (mean, std) where std is the standard deviation of the prediction (e.g. <code>mean ± 1.645 * std</code> for a 90% interval).</p>
                 </div>
 
                 <div class="api-function">

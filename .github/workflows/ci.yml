@@ -10,7 +10,7 @@ on:
 jobs:
   test:
     name: Test on Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.9
     strategy:
       fail-fast: false
       matrix:
@@ -157,7 +157,7 @@ jobs:
         from subgrid_emu import load_emulator
         emu = load_emulator('GSMF')
         params = [3.0, 0.5, 0.8, 0.65, 0.1]
-        mean, quantiles = emu.predict(params)
+        mean, std = emu.predict(params)
         print(f'Prediction shape: {mean.shape}')
         print('Basic functionality test passed!')
         "

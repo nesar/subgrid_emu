@@ -76,8 +76,9 @@ plt.plot(x_grid, mean, label='Prediction')
 plt.fill_between(x_grid, mean - 1.645 * std, mean + 1.645 * std, 
                  alpha=0.3, label='90% CI')
 plt.xscale('log')
+plt.yscale('log')
 plt.xlabel(x_label)
-plt.ylabel('log10(GSMF)')
+plt.ylabel('GSMF')
 plt.legend()
 plt.show()
 ```
@@ -176,8 +177,6 @@ Make predictions for given parameters.
 **Returns:**
 - `mean` (np.array): Mean prediction
 - `std` (np.array): Standard deviation of the prediction (e.g. `mean ± 1.645 * std` for a 90% interval)
-
-GSMF is returned in log10 units and BHMSM in linear units.
 
 ### Utility Functions
 
